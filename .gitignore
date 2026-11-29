@@ -1,0 +1,18 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Environment and secrets
+.env
+appsettings.Development.json
+
+# Markdown files
+*.md
+!README.md

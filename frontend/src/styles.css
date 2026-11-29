@@ -1,0 +1,389 @@
+/* WorkForge global styles: design tokens + base elements */
+
+:root {
+  color-scheme: light dark;
+
+  --wf-bg: #f6f7f9;
+  --wf-surface: #ffffff;
+  --wf-border: #e3e6eb;
+  --wf-text: #16181d;
+  --wf-text-muted: #5f6672;
+  --wf-accent: #4f46e5;
+  --wf-accent-hover: #4338ca;
+  --wf-accent-contrast: #ffffff;
+  --wf-accent-soft: rgb(79 70 229 / 0.14);
+  --wf-danger: #c62828;
+  --wf-danger-soft: #fdecec;
+  --wf-success: #15803d;
+  --wf-success-soft: #e6f5ec;
+  --wf-warning: #a15c07;
+  --wf-warning-soft: #fdf3e1;
+
+  --wf-radius: 10px;
+  --wf-radius-lg: 16px;
+  --wf-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px rgb(16 24 40 / 0.06);
+  --wf-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wf-bg: #0f1115;
+    --wf-surface: #171a21;
+    --wf-border: #2a2f3a;
+    --wf-text: #eceef2;
+    --wf-text-muted: #9aa1ad;
+    --wf-accent: #818cf8;
+    --wf-accent-hover: #a5b4fc;
+    --wf-accent-contrast: #0f1115;
+    --wf-accent-soft: rgb(129 140 248 / 0.2);
+    --wf-danger: #f87171;
+    --wf-danger-soft: rgb(248 113 113 / 0.12);
+    --wf-success: #4ade80;
+    --wf-success-soft: rgb(74 222 128 / 0.14);
+    --wf-warning: #fbbf24;
+    --wf-warning-soft: rgb(251 191 36 / 0.14);
+    --wf-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--wf-font);
+  font-size: 16px; /* 16px inputs stop iOS from zooming on focus */
+  line-height: 1.5;
+  color: var(--wf-text);
+  background: var(--wf-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--wf-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--wf-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Brand ---- */
+.wf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: var(--wf-text);
+}
+
+.wf-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  background: var(--wf-accent);
+  color: var(--wf-accent-contrast);
+}
+
+/* ---- Buttons ---- */
+.wf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid transparent;
+  border-radius: var(--wf-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.wf-btn--primary {
+  background: var(--wf-accent);
+  color: var(--wf-accent-contrast);
+}
+
+.wf-btn--primary:hover:not(:disabled) {
+  background: var(--wf-accent-hover);
+}
+
+.wf-btn--ghost {
+  background: transparent;
+  border-color: var(--wf-border);
+}
+
+.wf-btn--ghost:hover:not(:disabled) {
+  background: var(--wf-accent-soft);
+}
+
+.wf-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.wf-btn--sm {
+  min-height: 2.1rem;
+  padding: 0 0.8rem;
+  font-size: 0.875rem;
+}
+
+.wf-btn--danger {
+  background: transparent;
+  border-color: var(--wf-danger);
+  color: var(--wf-danger);
+}
+
+.wf-btn--danger:hover:not(:disabled) {
+  background: var(--wf-danger-soft);
+}
+
+.wf-btn--success {
+  background: var(--wf-success);
+  color: var(--wf-bg);
+}
+
+.wf-btn--success:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+/* ---- Page layout ---- */
+.wf-page {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.wf-page__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.8rem);
+  letter-spacing: -0.02em;
+}
+
+.wf-muted {
+  color: var(--wf-text-muted);
+}
+
+.wf-card {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-radius-lg);
+  box-shadow: var(--wf-shadow);
+}
+
+.wf-card__title {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.wf-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.wf-alert {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--wf-radius);
+  background: var(--wf-danger-soft);
+  color: var(--wf-danger);
+  font-size: 0.925rem;
+}
+
+.wf-empty {
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--wf-text-muted);
+}
+
+/* ---- Badges ---- */
+.wf-badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--wf-accent-soft);
+  color: var(--wf-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wf-badge--Pending {
+  background: var(--wf-warning-soft);
+  color: var(--wf-warning);
+}
+
+.wf-badge--Approved {
+  background: var(--wf-success-soft);
+  color: var(--wf-success);
+}
+
+.wf-badge--Rejected {
+  background: var(--wf-danger-soft);
+  color: var(--wf-danger);
+}
+
+.wf-badge--Cancelled {
+  background: var(--wf-border);
+  color: var(--wf-text-muted);
+}
+
+/* ---- Tables (wrap in .wf-table-wrap for horizontal scroll on phones) ---- */
+.wf-table-wrap {
+  overflow-x: auto;
+}
+
+.wf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.wf-table th,
+.wf-table td {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--wf-border);
+  vertical-align: top;
+}
+
+.wf-table th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--wf-text-muted);
+  white-space: nowrap;
+}
+
+.wf-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.wf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ---- Form fields (shared; the login page keeps its own .field styles) ---- */
+.wf-form {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  align-items: start;
+}
+
+.wf-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.wf-field--wide {
+  grid-column: 1 / -1;
+}
+
+.wf-field label,
+.wf-field__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.wf-field input:not([type='checkbox']),
+.wf-field select,
+.wf-field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.wf-field textarea {
+  resize: vertical;
+}
+
+.wf-field input:focus,
+.wf-field select:focus,
+.wf-field textarea:focus {
+  outline: none;
+  border-color: var(--wf-accent);
+  box-shadow: 0 0 0 3px var(--wf-accent-soft);
+}
+
+.wf-field--invalid input,
+.wf-field--invalid select,
+.wf-field--invalid textarea {
+  border-color: var(--wf-danger);
+}
+
+.wf-field__error {
+  color: var(--wf-danger);
+  font-size: 0.825rem;
+}
+
+.wf-check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wf-check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--wf-accent);
+}
+
+.wf-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: wf-spin 0.7s linear infinite;
+}
+
+@keyframes wf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

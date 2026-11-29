@@ -1,0 +1,166 @@
+.login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(1rem, 4vw, 3rem);
+  background:
+    radial-gradient(60rem 30rem at 50% -10%, var(--wf-accent-soft), transparent 70%),
+    var(--wf-bg);
+}
+
+.login__card {
+  width: 100%;
+  max-width: 26rem;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-radius-lg);
+  box-shadow: var(--wf-shadow);
+}
+
+.login__header {
+  margin: 1.75rem 0 1.5rem;
+}
+
+.login__header h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+
+.login__header p,
+.login__help,
+.login__footer {
+  margin: 0;
+  color: var(--wf-text-muted);
+  font-size: 0.925rem;
+}
+
+.login__alert {
+  margin-bottom: 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--wf-radius);
+  background: var(--wf-danger-soft);
+  color: var(--wf-danger);
+  font-size: 0.925rem;
+}
+
+.login__form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field__control {
+  position: relative;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field__control input {
+  padding-right: 3rem;
+}
+
+.field input::placeholder {
+  color: var(--wf-text-muted);
+  opacity: 0.7;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--wf-accent);
+  box-shadow: 0 0 0 3px var(--wf-accent-soft);
+}
+
+.field--invalid input {
+  border-color: var(--wf-danger);
+}
+
+.field__toggle {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--wf-text-muted);
+  cursor: pointer;
+  border-radius: 0 var(--wf-radius) var(--wf-radius) 0;
+}
+
+.field__toggle:hover {
+  color: var(--wf-text);
+}
+
+.field__error {
+  color: var(--wf-danger);
+  font-size: 0.825rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.925rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--wf-accent);
+}
+
+.login__submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.login__help {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.login__footer {
+  font-size: 0.825rem;
+}
+
+/* Phones: the card fills the screen edge to edge */
+@media (max-width: 480px) {
+  .login {
+    justify-content: flex-start;
+    padding: 0;
+    background: var(--wf-surface);
+  }
+
+  .login__card {
+    max-width: none;
+    padding: 2.5rem 1.25rem 1.5rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
